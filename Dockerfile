@@ -17,4 +17,7 @@ COPY --from=server_build /build/server /
 
 RUN apt update && apt install -y ca-certificates
 
+# The server only reads /dist and makes outbound HTTPS calls.
+USER 65534:65534
+
 CMD [ "/server" ]
